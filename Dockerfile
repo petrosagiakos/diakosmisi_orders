@@ -1,10 +1,11 @@
-FROM python:3.9-alpine
+FROM python:3.12-slim-bookworm
 
-WORKDIR /diakosmisi
+WORKDIR /app
 
-COPY ./src ./src
-COPY ./requirments.txt .
+COPY run.py .
+COPY app ./app
+COPY ./requirements.txt .
 
-RUN pip install -r requirments.txt
+RUN pip install -r requirements.txt
 
-CMD ["python","src/main.py"]
+CMD ["python","run.py"]

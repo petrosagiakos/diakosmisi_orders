@@ -74,9 +74,9 @@
   <!-- Sidebar -->
   <div class="sidebar d-flex flex-column p-3" id="sidebar">
     
-    <a href="{{url_for('index')}}" class="nav-link"><i class="bi bi-speedometer2"></i> <span>Αρχική</span></a>
-      <a href="{{url_for('customers')}}" class="nav-link"><i class="bi bi-people"></i> <span>Πελάτες</span></a>
-      <a href="{{url_for('orders')}}" class="nav-link"><i class="bi bi-basket"></i> <span>Παραγγελίες</span></a>
+    <a href="{{url_for('src.index')}}" class="nav-link"><i class="bi bi-speedometer2"></i> <span>Αρχική</span></a>
+      <a href="{{url_for('src.customers_page')}}" class="nav-link"><i class="bi bi-people"></i> <span>Πελάτες</span></a>
+      <a href="{{url_for('src.orders_page')}}" class="nav-link"><i class="bi bi-basket"></i> <span>Παραγγελίες</span></a>
   </div>
 
   <!-- Main content -->
@@ -90,7 +90,7 @@
           <div class="card-body">
             <h5 class="card-title">Πελάτες</h5>
             <p class="card-text">Διαχείρηση Πελατών.</p>
-            <a href="{{url_for('customers')}}" class="btn btn-primary">Πελάτες</a>
+            <a href="{{url_for('src.customers_page')}}" class="btn btn-primary">Πελάτες</a>
           </div>
         </div>
       </div>
@@ -99,7 +99,7 @@
           <div class="card-body">
             <h5 class="card-title">Παραγγελίες</h5>
             <p class="card-text">Διαχείρηση Παραγγελιών.</p>
-            <a href="{{url_for('orders')}}" class="btn btn-primary">Παραγγελίες</a>
+            <a href="{{url_for('src.orders_page')}}" class="btn btn-primary">Παραγγελίες</a>
           </div>
         </div>
       </div>

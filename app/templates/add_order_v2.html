@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Νέα Παραγγελία</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<style>
+
+
+body {
+
+    background:#f8f9fa;
+
+}
+
+
+
+.invoice-box {
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:10px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+
+}
+
+
+
+.invoice-header {
+
+    border-bottom:2px solid #dee2e6;
+
+    margin-bottom:20px;
+
+    padding-bottom:10px;
+
+}
+
+
+
+.table td,
+.table th {
+
+    vertical-align:middle;
+
+}
+
+
+
+.line-total {
+
+    font-weight:bold;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container my-4">
+
+
+<div class="invoice-box">
+
+
+
+<!-- HEADER -->
+
+<div class="invoice-header d-flex justify-content-between align-items-center">
+
+
+<h4>
+Νέα Παραγγελία
+</h4>
+
+
+</div>
+
+
+
+
+
+<!-- ORDER INFO -->
+
+
+<div class="row mb-3">
+
+
+
+<div class="col-md-4">
+
+
+<label class="form-label">
+
+Ημερομηνία
+
+</label>
+
+
+<input type="date" id="date" class="form-control" lang="en-GB">
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-7">
+
+
+<label class="form-label">
+
+Πελάτης
+
+</label>
+
+
+
+<select
+
+id="customer"
+
+class="form-select">
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-md-1">
+
+
+<label class="form-label">
+
+&nbsp;
+
+</label>
+
+
+
+<button
+
+class="btn btn-success w-100"
+
+data-bs-toggle="modal"
+
+data-bs-target="#addCustomerModal">
+
+
+<i class="bi bi-plus-circle"></i>
+
+
+</button>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+<!-- PAYMENT TYPE -->
+
+
+<div class="mb-3">
+
+
+<div class="form-check form-check-inline">
+
+
+<input
+
+class="form-check-input"
+
+type="radio"
+
+name="visa_cash"
+
+value="0"
+
+id="cash"
+
+checked>
+
+
+<label class="form-check-label">
+
+Μετρητά
+
+</label>
+
+
+</div>
+
+
+
+
+
+<div class="form-check form-check-inline">
+
+
+<input
+
+class="form-check-input"
+
+type="radio"
+
+name="visa_cash"
+
+value="1"
+
+id="visa">
+
+
+<label class="form-check-label">
+
+Visa
+
+</label>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- ORDER ROWS -->
+
+
+<h5 class="mb-3">
+
+Είδη
+
+</h5>
+
+
+
+
+<table
+
+class="table table-bordered text-center align-middle"
+
+id="orderRowsTable">
+
+
+
+<thead class="table-light">
+
+
+<tr>
+
+
+<th style="width:10%">
+
+Παραγγέλθηκε
+
+</th>
+
+
+
+<th style="width:35%">
+
+Περιγραφή
+
+</th>
+
+
+
+<th style="width:15%">
+
+Ποσότητα
+
+</th>
+
+
+
+<th style="width:15%">
+
+Τιμή
+
+</th>
+
+
+
+<th style="width:15%">
+
+Σύνολο
+
+</th>
+
+
+
+<th style="width:10%">
+
+</th>
+
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+<tbody>
+
+
+<tr>
+
+
+<td>
+
+
+<input
+
+type="checkbox"
+
+class="form-check-input isOrdered">
+
+
+</td>
+
+
+
+<td>
+
+
+<input
+
+class="form-control descr"
+
+type="text">
+
+
+</td>
+
+
+
+<td>
+
+
+<input
+
+class="form-control qty"
+
+type="number"
+
+min="0"
+
+step="0.01"
+
+value="1">
+
+
+</td>
+
+
+
+
+<td>
+
+
+<input
+
+class="form-control price"
+
+type="number"
+
+min="0"
+
+step="0.01"
+
+value="0">
+
+
+</td>
+
+
+
+
+<td class="line-total">
+
+0.00
+
+</td>
+
+
+
+
+<td>
+
+
+<button
+
+type="button"
+
+class="btn btn-danger btn-sm removeRow">
+
+
+<i class="bi bi-trash"></i>
+
+
+</button>
+
+
+</td>
+
+
+
+</tr>
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+
+
+<button
+
+type="button"
+
+class="btn btn-primary btn-sm mb-3"
+
+id="addRow">
+
+
+<i class="bi bi-plus-circle"></i>
+
+Προσθήκη Γραμμής
+
+
+</button>
+
+
+
+
+
+
+
+
+
+<!-- NOTES + PAYMENT -->
+
+
+
+<div class="row mb-3">
+
+
+
+<div class="col-md-8">
+
+
+<label class="form-label">
+
+Σημειώσεις
+
+</label>
+
+
+
+<textarea
+
+id="notes"
+
+class="form-control"
+
+rows="3"></textarea>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-4">
+
+
+
+
+
+<label class="form-label">
+
+Προκαταβολή
+
+</label>
+
+
+
+<input
+
+id="paid"
+
+type="number"
+
+step="0.01"
+
+value="0"
+
+class="form-control">
+
+
+
+
+
+
+
+<label class="form-label mt-3">
+
+Σύνολο
+
+</label>
+
+
+
+<h4 id="grandTotal">
+
+0.00 €
+
+</h4>
+
+
+
+
+
+
+
+
+<label class="form-label">
+
+Αξία Μετά Εκπτώσεων
+
+</label>
+
+
+
+<input
+
+id="afterSales"
+
+type="number"
+
+step="0.01"
+
+class="form-control">
+
+
+
+
+
+
+
+
+<label class="form-label mt-3">
+
+Υπόλοιπο
+
+</label>
+
+
+
+<h4 id="amountLeft">
+
+0.00 €
+
+</h4>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- SAVE -->
+
+
+
+<div class="text-end">
+
+
+<button
+
+id="saveOrderBtn"
+
+class="btn btn-success">
+
+
+<i class="bi bi-save"></i>
+
+
+Αποθήκευση Παραγγελίας
+
+
+</button>
+
+
+
+</div>
+
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+<!-- ADD CUSTOMER MODAL -->
+
+
+
+<div
+
+class="modal fade"
+
+id="addCustomerModal"
+
+tabindex="-1">
+
+
+
+
+
+<div class="modal-dialog modal-dialog-centered">
+
+
+
+<div class="modal-content">
+
+
+
+
+
+<div class="modal-header bg-primary text-white">
+
+
+<h5 class="modal-title">
+
+Προσθήκη Νέου Πελάτη
+
+</h5>
+
+
+
+<button
+
+type="button"
+
+class="btn-close btn-close-white"
+
+data-bs-dismiss="modal">
+
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<form id="addCustomerForm">
+
+
+
+
+
+<div class="modal-body">
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Επωνυμία
+
+</label>
+
+
+
+<input
+
+id="cName"
+
+class="form-control"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Email
+
+</label>
+
+
+
+<input
+
+id="cEmail"
+
+type="email"
+
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Τηλέφωνο 1
+
+</label>
+
+
+
+<input
+
+id="cPhone1"
+
+class="form-control"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Τηλέφωνο 2
+
+</label>
+
+
+
+<input
+
+id="cPhone2"
+
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Διεύθυνση
+
+</label>
+
+
+
+<input
+
+id="cAddress"
+
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+ΑΦΜ
+
+</label>
+
+
+
+<input
+
+id="cAfm"
+
+class="form-control">
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="modal-footer">
+
+
+<button
+
+type="button"
+
+class="btn btn-secondary"
+
+data-bs-dismiss="modal">
+
+
+Άκυρο
+
+
+</button>
+
+
+
+
+<button
+
+type="submit"
+
+class="btn btn-success">
+
+
+Αποθήκευση
+
+
+</button>
+
+
+
+
+</div>
+
+
+
+
+
+</form>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- SCRIPTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+
+
+let customerChoice = null;
+
+
+
+/*
+    INITIAL LOAD
+*/
+
+
+document.addEventListener("DOMContentLoaded", async ()=>{
+
+
+    // today's date
+    flatpickr("#date", {
+    dateFormat: "d/m/Y",
+    altInput: true,
+    altFormat: "d/m/Y",
+    defaultDate: new Date(),
+    allowInput: true
+    });
+    document.getElementById("date").value =
+        new Date().toISOString().split("T")[0];
+
+
+
+    await loadCustomers();
+
+
+
+    updateTotals();
+
+
+
+});
+
+
+
+
+
+/*
+    LOAD CUSTOMERS
+*/
+
+
+async function loadCustomers(selectedId=null){
+
+
+    const response =
+        await fetch("/customers");
+
+
+    const json =
+        await response.json();
+
+
+
+    const customers =
+        json.ok.customers;
+
+
+
+    const select =
+        document.getElementById("customer");
+
+
+
+    if(customerChoice){
+
+        customerChoice.destroy();
+
+    }
+
+
+
+    select.innerHTML="";
+
+
+
+    customers.forEach(c=>{
+
+
+        const option =
+            document.createElement("option");
+
+
+
+        option.value=c.id;
+
+
+
+        option.textContent =
+            `${c.name} | ${c.phone1 ?? ""} | ${c.afm ?? ""}`;
+
+
+
+        if(c.id == selectedId){
+
+            option.selected=true;
+
+        }
+
+
+
+        select.appendChild(option);
+
+
+    });
+
+
+
+
+    customerChoice =
+        new Choices(select,{
+
+            searchEnabled:true,
+
+            shouldSort:false,
+
+            searchPlaceholderValue:"Αναζήτηση πελάτη"
+
+        });
+
+
+
+}
+
+
+
+
+
+
+
+/*
+    ADD CUSTOMER
+*/
+
+
+document
+.getElementById("addCustomerForm")
+.addEventListener("submit", async function(e){
+
+
+    e.preventDefault();
+
+
+
+    const customer = {
+
+
+        name:
+        document.getElementById("cName").value,
+
+
+        email:
+        document.getElementById("cEmail").value,
+
+
+        phone1:
+        document.getElementById("cPhone1").value,
+
+
+        phone2:
+        document.getElementById("cPhone2").value,
+
+
+        address:
+        document.getElementById("cAddress").value,
+
+
+        afm:
+        document.getElementById("cAfm").value
+
+
+    };
+
+
+
+
+    const response =
+        await fetch("/customers",{
+
+
+            method:"POST",
+
+
+            headers:{
+
+
+                "Content-Type":"application/json"
+
+
+            },
+
+
+            body:
+            JSON.stringify(customer)
+
+
+        });
+
+
+
+
+
+    const json =
+        await response.json();
+
+
+
+
+
+    if(response.ok){
+
+
+
+        await loadCustomers(json.id);
+
+
+
+        bootstrap.Modal
+        .getInstance(
+            document.getElementById("addCustomerModal")
+        )
+        .hide();
+
+
+
+
+        this.reset();
+
+
+
+    }
+    else{
+
+
+        alert(
+            json.error ??
+            "Σφάλμα προσθήκης πελάτη"
+        );
+
+
+    }
+
+
+
+});
+
+
+
+
+
+
+
+
+
+/*
+    ADD ROW
+*/
+
+
+document
+.getElementById("addRow")
+.addEventListener("click",()=>{
+
+
+    const tbody =
+        document.querySelector(
+            "#orderRowsTable tbody"
+        );
+
+
+
+    tbody.insertAdjacentHTML(
+        "beforeend",
+
+
+        `
+
+        <tr>
+
+
+        <td>
+
+        <input
+        type="checkbox"
+        class="form-check-input isOrdered">
+
+        </td>
+
+
+
+        <td>
+
+        <input
+        class="form-control descr">
+
+        </td>
+
+
+
+
+        <td>
+
+        <input
+        class="form-control qty"
+        type="number"
+        min="0"
+        step="0.01"
+        value="1">
+
+        </td>
+
+
+
+
+        <td>
+
+        <input
+        class="form-control price"
+        type="number"
+        min="0"
+        step="0.01"
+        value="0">
+
+        </td>
+
+
+
+
+        <td class="line-total">
+
+        0.00
+
+        </td>
+
+
+
+
+        <td>
+
+        <button
+        class="btn btn-danger btn-sm removeRow">
+
+        <i class="bi bi-trash"></i>
+
+        </button>
+
+
+        </td>
+
+
+
+        </tr>
+
+
+        `
+
+    );
+
+
+});
+
+
+
+
+
+
+
+
+/*
+    REMOVE ROW
+*/
+
+
+document
+.querySelector("#orderRowsTable")
+.addEventListener("click",function(e){
+
+
+
+    if(e.target.closest(".removeRow")){
+
+
+        e.target
+        .closest("tr")
+        .remove();
+
+
+        updateTotals();
+
+
+    }
+
+
+});
+
+
+
+
+
+
+
+
+/*
+    TOTALS
+*/
+
+
+document
+.addEventListener("input",function(e){
+
+
+    if(
+
+        e.target.classList.contains("qty")
+
+        ||
+
+        e.target.classList.contains("price")
+
+        ||
+
+        e.target.id=="paid"
+
+        ||
+
+        e.target.id=="afterSales"
+
+    ){
+
+        updateTotals();
+
+    }
+
+
+
+});
+
+
+
+
+
+
+function updateTotals(){
+
+
+    let total=0;
+
+
+
+    document
+    .querySelectorAll("#orderRowsTable tbody tr")
+    .forEach(row=>{
+
+
+
+        const qty =
+        parseFloat(
+            row.querySelector(".qty").value
+        ) || 0;
+
+
+
+        const price =
+        parseFloat(
+            row.querySelector(".price").value
+        ) || 0;
+
+
+
+        const line =
+            qty * price;
+
+
+
+        row.querySelector(".line-total")
+        .textContent =
+            line.toFixed(2);
+
+
+
+        total += line;
+
+
+
+    });
+
+
+
+
+
+    const afterSale =
+        parseFloat(
+            document.getElementById("afterSales").value
+        );
+
+
+
+    const paid =
+        parseFloat(
+            document.getElementById("paid").value
+        ) || 0;
+
+
+
+    let finalTotal = total;
+
+
+
+    if(!isNaN(afterSale) && afterSale>0){
+
+
+        finalTotal=afterSale;
+
+
+
+        document
+        .getElementById("grandTotal")
+        .style.color="red";
+
+
+
+        document
+        .getElementById("grandTotal")
+        .style.textDecoration=
+        "line-through";
+
+
+
+    }
+    else{
+
+
+        document
+        .getElementById("grandTotal")
+        .style.color="";
+
+
+        document
+        .getElementById("grandTotal")
+        .style.textDecoration=
+        "none";
+
+
+    }
+
+
+
+
+
+
+    document
+    .getElementById("grandTotal")
+    .textContent =
+        total.toFixed(2)+" €";
+
+
+
+    document
+    .getElementById("amountLeft")
+    .textContent =
+        (finalTotal-paid).toFixed(2)+" €";
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*
+    COLLECT ROWS
+*/
+
+
+function getRows(){
+
+
+    let rows=[];
+
+
+
+    document
+    .querySelectorAll("#orderRowsTable tbody tr")
+    .forEach(row=>{
+
+
+        rows.push({
+
+
+            descr:
+            row.querySelector(".descr").value,
+
+
+
+            qty:
+            parseFloat(
+                row.querySelector(".qty").value
+            ) || 0,
+
+
+
+            value:
+            parseFloat(
+                row.querySelector(".price").value
+            ) || 0,
+
+
+
+            is_ordered:
+            row.querySelector(".isOrdered").checked
+            ?1:0
+
+
+
+        });
+
+
+
+    });
+
+
+
+    return rows;
+
+
+
+}
+
+
+
+
+
+
+
+
+/*
+    SAVE ORDER JSON
+*/
+
+
+
+
+document.getElementById("saveOrderBtn").addEventListener("click", async () => {
+
+    try {
+
+        // 1. Collect the main order
+        const order = {
+            customer_id: document.getElementById("customer").value,
+            dt: document.getElementById("date").value,
+
+            visa_cash: document.querySelector(
+                "input[name='visa_cash']:checked"
+            ).value,
+
+            notes: document.getElementById("notes").value,
+
+            paid: parseFloat(
+                document.getElementById("paid").value
+            ) || 0,
+
+            after_sale: parseFloat(
+                document.getElementById("afterSales").value
+            ) || 0
+        };
+
+        // 2. Save the main order
+        const response = await fetch("/orders", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(order)
+        });
+
+        const json = await response.json();
+
+        if (!response.ok) {
+            throw new Error(json.error || "Order could not be saved");
+        }
+
+        // 3. Get the new order ID
+        const orderId = json.order_id;
+
+        // 4. Collect and save order rows
+        const rows = getRows();
+
+        for (const row of rows) {
+
+            const rowData = {
+                order_id: orderId,
+                quantity: row.qty,
+                descr: row.descr,
+                is_ordered: row.is_ordered,
+                value: row.value
+            };
+
+            const rowResponse = await fetch("/order-rows", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(rowData)
+            });
+
+            const rowJson = await rowResponse.json();
+
+            if (!rowResponse.ok) {
+                throw new Error(
+                    rowJson.error || "An order row could not be saved"
+                );
+            }
+        }
+
+        alert("Η παραγγελία αποθηκεύτηκε");
+
+        window.location = "/orders-page";
+
+    } catch (error) {
+
+        console.error("Save error:", error);
+
+        alert("Σφάλμα αποθήκευσης: " + error.message);
+
+    }
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>

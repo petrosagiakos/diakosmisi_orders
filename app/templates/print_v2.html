@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="utf-8">
+    <title>Εκτύπωση Παραγγελίας</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        .invoice {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .table th {
+            background: #343a40;
+            color: white;
+        }
+
+        .summary p {
+            font-size: 16px;
+            margin: 4px 0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .company-logo {
+            height: 150px;
+            width: 200px;
+            object-fit: contain;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                background: white !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0;
+            }
+
+            .invoice {
+                padding: 20px;
+                width: 190mm;
+                min-height: 270mm;
+                box-shadow: none;
+                border: none;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .row {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+            }
+
+            .row .col-md-6 {
+                width: 50% !important;
+                max-width: 50% !important;
+                flex: 0 0 50% !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid my-4">
+
+    <div class="invoice">
+
+        <!-- Company Header -->
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+
+            <div>
+                <h3 class="mb-1">Διακόσμηση</h3>
+                <p class="mb-0">Εθνικής Παλαιοκαστρίτσας 8</p>
+                <p class="mb-0">Τηλ: +30 26610 23869</p>
+                <p class="mb-0">Email: papadakisg53@gmail.com</p>
+                <p class="mb-0">ΑΦΜ:</p>
+                <p class="mb-0">website: diakosmisi-corfu.com</p>
+            </div>
+
+            <div>
+                <img src="/static/icons/tm.png"
+                     alt="Company Logo"
+                     class="company-logo">
+            </div>
+
+        </div>
+
+        <!-- Invoice Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2>Προσφορά</h2>
+
+            <small class="text-muted">
+                <strong>Ημερομηνία:</strong>
+                <span id="order-date"></span>
+            </small>
+
+        </div>
+
+        <!-- Customer info -->
+        <div class="mb-4">
+
+            <h5 class="mb-3">Στοιχεία Πελάτη</h5>
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <p>
+                        <strong>Όνομα:</strong>
+                        <span id="customer-name"></span>
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <p>
+                        <strong>Τηλέφωνο:</strong>
+                        <span id="customer-phone"></span>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <p>
+                        <strong>ΑΦΜ:</strong>
+                        <span id="customer-afm"></span>
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <p>
+                        <strong>Email:</strong>
+                        <span id="customer-email"></span>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Order rows -->
+        <table class="table table-bordered text-center align-middle">
+
+            <colgroup>
+                <col style="width: 55%;">
+                <col style="width: 10%;">
+                <col style="width: 15%;">
+                <col style="width: 20%;">
+            </colgroup>
+
+            <thead>
+                <tr>
+                    <th>Περιγραφή</th>
+                    <th>Ποσότητα</th>
+                    <th>Τιμή Μονάδας (€)</th>
+                    <th>Σύνολο (€)</th>
+                </tr>
+            </thead>
+
+            <tbody id="order-rows">
+            </tbody>
+
+        </table>
+
+        <!-- Payment method -->
+        <div class="payment_way mt-4">
+
+            <p>
+                <strong>Τρόπος Πληρωμής:</strong>
+                <span id="payment-method"></span>
+            </p>
+
+        </div>
+
+        <!-- Notes -->
+        <div class="notes mt-4">
+
+            <p>
+                <strong>Παρατηρήσεις:</strong>
+                <span id="order-notes"></span>
+            </p>
+
+        </div>
+
+        <!-- Summary -->
+        <div class="summary mt-4">
+
+            <hr>
+
+            <p>
+                <strong>Πληρωμένο Ποσό:</strong>
+                <span id="paid-amount"></span> €
+            </p>
+
+            <p>
+                <strong>Σύνολο:</strong>
+                <span id="total-amount"></span>
+            </p>
+
+            <p class="fw-bold text-danger">
+                <strong>Υπόλοιπο:</strong>
+                <span id="balance-amount"></span> €
+            </p>
+
+        </div>
+
+        <!-- Print button -->
+        <div class="text-end mt-4 no-print">
+
+            <button onclick="window.print()" class="btn btn-primary">
+                Εκτύπωση
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/static/js/print_order.js"></script>
+
+</body>
+</html>
+<script>
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+    // Get order ID from URL
+    const pathParts = window.location.pathname.split("/");
+    const orderId = pathParts[pathParts.length - 1];
+
+    const API_URL = ""; // Same Flask server
+
+    // Helper for API requests
+    async function apiGet(url) {
+
+        const response = await fetch(API_URL + url);
+
+        if (!response.ok) {
+            throw new Error(`API error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        return data.ok;
+    }
+
+    // Format currency
+    function formatMoney(value) {
+        return Number(value || 0).toFixed(2);
+    }
+
+    // Payment method
+    function getPaymentMethod(value) {
+
+        if (Number(value) === 0) {
+            return "Μετρητά";
+        }
+
+        if (Number(value) === 1) {
+            return "Visa";
+        }
+
+        return "Άλλο";
+    }
+
+    // Main function
+    async function loadPrintOrder() {
+
+        try {
+
+            // 1. Get order
+            const order = await apiGet(`/orders/${orderId}`);
+            
+            // 2. Get customer
+            const customerId = order.cust_id ?? order.customer_id;
+
+            if (customerId == null) {
+                throw new Error("Customer ID not found in order");
+            }
+
+            const customer = await apiGet(`/customers/${customerId}`);
+
+            // 3. Get order rows
+           
+            const rowsResponse = await apiGet(`/orders/${orderId}/order-rows`);
+
+            const rows = rowsResponse.order_rows;
+            console.log("ORDER ROWS RESPONSE:", rows);
+            console.log("IS ARRAY:", Array.isArray(rows));
+            // 4. Calculate total
+            let total = 0;
+
+            // 5. Populate order rows
+            const tbody = document.getElementById("order-rows");
+
+            tbody.innerHTML = "";
+
+            rows.forEach(row => {
+
+                const quantity = Number(row.quantity || 0);
+                const unitPrice = Number(row.value || 0);
+
+                const rowTotal = quantity * unitPrice;
+
+                total += rowTotal;
+
+                const tr = document.createElement("tr");
+
+                const description = document.createElement("td");
+                description.textContent = row.descr ?? "";
+
+                const quantityCell = document.createElement("td");
+                quantityCell.textContent = quantity;
+
+                const priceCell = document.createElement("td");
+                priceCell.textContent = formatMoney(unitPrice);
+
+                const totalCell = document.createElement("td");
+                totalCell.textContent = formatMoney(rowTotal);
+
+                tr.append(
+                    description,
+                    quantityCell,
+                    priceCell,
+                    totalCell
+                );
+
+                tbody.appendChild(tr);
+
+            });
+
+            // 6. Populate customer information
+
+            document.getElementById("customer-name").textContent =
+                customer.name ?? "";
+
+            document.getElementById("customer-phone").textContent =
+                customer.phone1 ?? "";
+
+            document.getElementById("customer-afm").textContent =
+                customer.afm ?? "";
+
+            document.getElementById("customer-email").textContent =
+                customer.email ?? "";
+
+            // 7. Populate order information
+
+            document.getElementById("order-date").textContent =
+                order.dt ?? "";
+
+            document.getElementById("order-notes").textContent =
+                order.notes ?? "";
+
+            document.getElementById("payment-method").textContent =
+                getPaymentMethod(order.visa_cash);
+
+            // 8. Payment calculations
+
+            const paid = Number(order.paid || 0);
+            const afterSale = Number(order.after_sale || 0);
+
+            let finalTotal;
+            let balance;
+
+            if (afterSale === 0) {
+
+                finalTotal = total;
+                balance = total - paid;
+
+                document.getElementById("total-amount").textContent =
+                    formatMoney(total) + " €";
+
+            } else {
+
+                finalTotal = afterSale;
+                balance = afterSale - paid;
+
+                const totalElement =
+                    document.getElementById("total-amount");
+
+                totalElement.innerHTML = "";
+
+                const oldTotal = document.createElement("del");
+
+                oldTotal.style.color = "red";
+                oldTotal.textContent = formatMoney(total) + " €";
+
+                totalElement.appendChild(oldTotal);
+
+                totalElement.appendChild(
+                    document.createTextNode(
+                        " " + formatMoney(afterSale) + " €"
+                    )
+                );
+
+            }
+
+            document.getElementById("paid-amount").textContent =
+                formatMoney(paid);
+
+            document.getElementById("balance-amount").textContent =
+                formatMoney(balance);
+
+            // 9. Update browser title
+
+            document.title = `Εκτύπωση Παραγγελίας #${orderId}`;
+
+        } catch (error) {
+
+            console.error("Error loading print order:", error);
+
+            document.body.innerHTML = `
+                <div class="container mt-5">
+                    <div class="alert alert-danger">
+                        Σφάλμα κατά τη φόρτωση της παραγγελίας.
+                        ${error.message}
+                    </div>
+                </div>
+            `;
+
+        }
+
+    }
+
+    await loadPrintOrder();
+
+});
+</script>
